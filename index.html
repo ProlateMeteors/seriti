@@ -56,7 +56,7 @@ nav .btn{min-height:44px;padding:0 18px}
 .tag span{display:inline-block;transform:skewX(8deg)}
 .hero h1 em{font-style:normal;color:var(--g)}
 .hero p.lead{margin:18px 0 8px}
-.hero .sepedi{font-size:.92rem;color:var(--g);font-weight:500;margin-bottom:30px}
+.hero .local{font-size:.92rem;color:var(--g);font-weight:500;margin-bottom:30px}
 .actions{display:flex;gap:14px;flex-wrap:wrap}
 .scene{width:100%;height:auto}
 
@@ -171,7 +171,7 @@ footer b{color:#fff;font-family:Montserrat,sans-serif}
       <p class="tag"><span>Weekly collection &amp; special waste removal</span></p>
       <h1>Reliable weekly waste collection <em>&amp; recycling</em></h1>
       <p class="lead">For homes, pensioners, pubs and taverns, student accommodation, guesthouses and shops. Clean communities, greener future.</p>
-      <p class="sepedi">Go tsaya matlakala ka beke le beke.</p>
+      <p class="local">Go tsaya matlakala ka beke le beke.</p>
       <div class="actions">
         <a class="btn solid" href="https://wa.me/27660232071?text=Hi%20Seriti%2C%20I%27d%20like%20to%20sign%20up%20for%20weekly%20waste%20collection." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>WhatsApp to sign up</a>
         <a class="btn" href="#prices">See prices</a>
@@ -303,7 +303,7 @@ footer b{color:#fff;font-family:Montserrat,sans-serif}
   ];
   document.querySelector('.serve').innerHTML = serve.map(([d,t,p]) => `<article class="card reveal">${icon(d)}<h3>${t}</h3><p>${p}</p></article>`).join('');
 
-  const posters = [["residents","Weekly collection"],["pubs","Pubs, bars and taverns"],["students","Student accommodation"],["guesthouses","Guesthouses and lodges"],["sepedi","Sepedi poster"]];
+  const posters = [["residents","Weekly collection"],["pubs","Pubs, bars and taverns"],["students","Student accommodation"],["guesthouses","Guesthouses and lodges"],["setswana","Go tsaya matlakala ka beke le beke"]];
   document.querySelector('.posters').innerHTML = posters.map(([f,t]) => `<a class="poster reveal" href="images/poster-${f}.jpg" target="_blank" rel="noopener"><img src="images/poster-${f}.jpg" alt="Seriti poster: ${t}" loading="lazy"><span>${t}</span></a>`).join('');
 
   const tick = ["Weekly collection", "Pensioners R120 a month", "Residents R150 a month", "Pay 3 months, get 50% off", "Neighbour group discount", "Special waste removal", "Clean communities, greener future"];
