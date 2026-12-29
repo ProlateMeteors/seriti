@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Seriti Waste & Recycling">
 <meta property="og:description" content="Reliable weekly waste collection and recycling. Clean communities, greener future.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231e5e2f'/%3E%3Cpath d='M20 38a14 14 0 0 1 22-16l3-4 2 13-13-2 4-3a9 9 0 0 0-13 10z' fill='%2345b649'/%3E%3C/svg%3E">
+<link rel="icon" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -39,6 +39,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdro
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.25rem;color:var(--ink);line-height:1}
 .brand small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.08em;color:var(--muted);margin-top:4px}
+.mark{width:46px;height:46px;flex:none}
 .logo-ph{width:44px;height:44px;border-radius:50%;border:2px dashed var(--lime);display:grid;place-items:center;font:600 .55rem Montserrat,sans-serif;color:var(--g);flex:none}
 nav{display:flex;align-items:center;gap:26px}
 nav a:not(.btn){font-weight:500;font-size:.92rem;color:var(--muted);transition:color .2s}
@@ -94,6 +95,11 @@ nav .btn{min-height:44px;padding:0 18px}
 .ph{aspect-ratio:4/5;border:2px dashed #b9d4b5;border-radius:14px;display:grid;place-items:center;text-align:center;padding:20px;background:repeating-linear-gradient(135deg,#fff 0 14px,var(--soft) 14px 28px);color:var(--g);font:600 .9rem Montserrat,sans-serif}
 .ph small{display:block;font:400 .8rem Inter,sans-serif;color:var(--muted);margin-top:6px}
 .ph.wide{aspect-ratio:16/9}
+.photo{width:100%;border-radius:18px;aspect-ratio:16/9;object-fit:cover}
+.poster{display:block;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(23,77,38,.12);transition:transform .3s,box-shadow .3s}
+.poster:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(23,77,38,.18)}
+.poster img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.poster span{display:block;padding:12px 14px;background:#fff;font:600 .9rem Montserrat,sans-serif;color:var(--g)}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
 @media(max-width:820px){.split{grid-template-columns:1fr;gap:36px}}
@@ -145,7 +151,7 @@ footer b{color:#fff;font-family:Montserrat,sans-serif}
 
 <header>
   <div class="wrap">
-    <a href="#" class="brand"><span class="logo-ph" title="New logo goes here">LOGO</span><span>SERITI<small>WASTE &amp; RECYCLING</small></span></a>
+    <a href="#" class="brand"><img class="mark" src="images/logo-mark.jpg" alt="Seriti logo"><span>SERITI<small>WASTE &amp; RECYCLING</small></span></a>
     <nav>
       <a href="#prices">Prices</a>
       <a href="#serve">Who we serve</a>
@@ -244,7 +250,7 @@ footer b{color:#fff;font-family:Montserrat,sans-serif}
 
 <section id="how">
   <div class="wrap split">
-    <div class="ph wide reveal">Team and truck photo<small>Coming with the new artwork</small></div>
+    <img class="photo reveal" src="images/team-truck.jpg" alt="Seriti team in safety gear beside a refuse compactor truck" loading="lazy">
     <div class="reveal">
       <h2>How it works</h2>
       <ol class="steps">
@@ -295,8 +301,8 @@ footer b{color:#fff;font-family:Montserrat,sans-serif}
   ];
   document.querySelector('.serve').innerHTML = serve.map(([d,t,p]) => `<article class="card reveal">${icon(d)}<h3>${t}</h3><p>${p}</p></article>`).join('');
 
-  const posters = ["Weekly collection (residents)", "Pubs, bars and taverns", "Student accommodation", "Guesthouses and lodges", "Sepedi poster"];
-  document.querySelector('.posters').innerHTML = posters.map(t => `<div class="ph reveal">${t}<small>New poster coming</small></div>`).join('');
+  const posters = [["residents","Weekly collection"],["pubs","Pubs, bars and taverns"],["students","Student accommodation"],["guesthouses","Guesthouses and lodges"],["sepedi","Sepedi poster"]];
+  document.querySelector('.posters').innerHTML = posters.map(([f,t]) => `<a class="poster reveal" href="images/poster-${f}.jpg" target="_blank" rel="noopener"><img src="images/poster-${f}.jpg" alt="Seriti poster: ${t}" loading="lazy"><span>${t}</span></a>`).join('');
 
   const tick = ["Weekly collection", "Pensioners R120 a month", "Residents R150 a month", "Pay 3 months, get 50% off", "Neighbour group discount", "Special waste removal", "Clean communities, greener future"];
   document.querySelector('.ticker div').innerHTML = [...tick, ...tick].map(t => `<span>${t}</span>`).join('');
