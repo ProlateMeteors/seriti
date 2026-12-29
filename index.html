@@ -133,16 +133,26 @@ footer b{color:#fff;font-family:Montserrat,sans-serif}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(69,182,73,.5),0 8px 22px rgba(0,0,0,.25)}50%{box-shadow:0 0 0 14px rgba(69,182,73,0),0 8px 22px rgba(0,0,0,.25)}}
 
 /* scene motion */
-.spin{transform-origin:300px 190px;animation:spin 40s linear infinite}
+.spin{transform-origin:300px 140px;animation:spin 50s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.dash{animation:road 1.2s linear infinite}
+.far{animation:pan 26s linear infinite}
+.near{animation:pan 11s linear infinite}
+@keyframes pan{to{transform:translateX(-600px)}}
+.dash{animation:road .7s linear infinite}
 @keyframes road{to{stroke-dashoffset:-60}}
-.bakkie{animation:bob .9s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-2px)}}
-.wheel{transform-box:fill-box;transform-origin:center;animation:spin 1s linear infinite}
-.leaf{animation:float 6s ease-in-out infinite}
-.leaf.l2{animation-delay:-2s}.leaf.l3{animation-delay:-4s}
-@keyframes float{50%{transform:translateY(-12px) rotate(8deg)}}
+.lines path{stroke-dasharray:60 200;animation:zip 1.1s linear infinite;opacity:.8}
+.lines path:nth-child(2){animation-delay:-.4s}.lines path:nth-child(3){animation-delay:-.75s}
+@keyframes zip{from{stroke-dashoffset:60}to{stroke-dashoffset:-200}}
+.drive{animation:drivein 1.8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drivein{from{transform:translateX(-640px)}}
+.body{animation:bob .55s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-1.6px)}}
+.spokes{animation:spin .45s linear infinite}
+.beam{animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+.puffs circle{transform-box:fill-box;transform-origin:center;animation:puff 2.4s ease-out infinite;opacity:0}
+.puffs circle:nth-child(2){animation-delay:.8s}.puffs circle:nth-child(3){animation-delay:1.6s}
+@keyframes puff{0%{opacity:.7;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-46px,-40px) scale(2.2)}}
 
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
@@ -177,31 +187,88 @@ footer b{color:#fff;font-family:Montserrat,sans-serif}
         <a class="btn" href="#prices">See prices</a>
       </div>
     </div>
-    <svg class="scene reveal" viewBox="0 0 600 400" role="img" aria-label="A Seriti collection bakkie with a cage on the back drives past recycling arrows">
-      <g class="spin" opacity=".95">
-        <path d="M316.4 73.1A118 118 0 0 1 417.4 202.3" stroke="#45b649" stroke-width="30" fill="none"/>
-        <path d="M447.2 205.5L414.2 232.2L387.5 199.2z" fill="#45b649"/>
-        <path d="M393.0 262.6A118 118 0 0 1 230.6 285.5" stroke="#1e5e2f" stroke-width="30" fill="none"/>
-        <path d="M213.0 309.7L206.4 267.8L248.3 261.2z" fill="#1e5e2f"/>
-        <path d="M190.6 234.2A118 118 0 0 1 252.0 82.2" stroke="#8fd14f" stroke-width="30" fill="none"/>
-        <path d="M239.8 54.8L279.4 70.0L264.2 109.6z" fill="#8fd14f"/>
+    <svg class="scene reveal" viewBox="0 0 600 400" role="img" aria-label="A Seriti refuse truck drives along the road past recycling arrows">
+      <defs>
+        <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f1f5f1"/><stop offset="1" stop-color="#d9e2da"/></linearGradient>
+        <linearGradient id="gCab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe7e0"/></linearGradient>
+        <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f4a3a"/><stop offset=".55" stop-color="#1b2b22"/><stop offset="1" stop-color="#3c5c48"/></linearGradient>
+        <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3e7ea"/><stop offset=".5" stop-color="#aab2b8"/><stop offset="1" stop-color="#7d868c"/></linearGradient>
+        <linearGradient id="gHopper" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa3a8"/><stop offset="1" stop-color="#c9d0d4"/></linearGradient>
+        <radialGradient id="gBeam" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gRim" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f4f6f7"/><stop offset="1" stop-color="#9ba4aa"/></radialGradient>
+        <g id="wheel">
+          <circle r="27" fill="#1b1d20"/>
+          <circle r="23" fill="none" stroke="#2c3035" stroke-width="3" stroke-dasharray="3 4"/>
+          <circle r="15" fill="url(#gRim)"/>
+          <g class="spokes"><path d="M0-13V13M-13 0H13M-9-9L9 9M9-9L-9 9" stroke="#7d868c" stroke-width="2.2"/></g>
+          <circle r="5" fill="#59626a"/>
+        </g>
+      </defs>
+
+      <g class="spin" opacity=".16">
+        <path d="M316.4 23.1A118 118 0 0 1 417.4 152.3" stroke="#1e5e2f" stroke-width="30" fill="none"/>
+        <path d="M447.2 155.5L414.2 182.2L387.5 149.2z" fill="#1e5e2f"/>
+        <path d="M393.0 212.6A118 118 0 0 1 230.6 235.5" stroke="#1e5e2f" stroke-width="30" fill="none"/>
+        <path d="M213.0 259.7L206.4 217.8L248.3 211.2z" fill="#1e5e2f"/>
+        <path d="M190.6 184.2A118 118 0 0 1 252.0 32.2" stroke="#1e5e2f" stroke-width="30" fill="none"/>
+        <path d="M239.8 4.8L279.4 20.0L264.2 59.6z" fill="#1e5e2f"/>
       </g>
-      <g class="leaf"><path d="M160 90c20-24 52-24 62-20-6 14-30 38-62 20z" fill="#45b649"/></g>
-      <g class="leaf l2"><path d="M470 300c16-18 42-18 50-14-5 11-24 30-50 14z" fill="#8fd14f"/></g>
-      <g class="leaf l3"><path d="M455 70c12-14 32-14 38-11-4 8-18 23-38 11z" fill="#1e5e2f"/></g>
-      <path d="M0 330h600" stroke="#23262b" stroke-width="34"/>
-      <path class="dash" d="M0 330h600" stroke="#fff" stroke-width="4" stroke-dasharray="30 30"/>
-      <g class="bakkie">
-        <rect x="170" y="196" width="150" height="88" rx="4" fill="none" stroke="#23262b" stroke-width="5"/>
-        <path d="M200 196v88M230 196v88M260 196v88M290 196v88M170 226h150M170 256h150" stroke="#23262b" stroke-width="2.5" opacity=".75"/>
-        <path d="M160 284h170v-8h12l20-58c4-10 12-14 22-14h44c12 0 18 6 22 14l18 40c14 2 22 10 22 22v24H160z" fill="#fff" stroke="#23262b" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M372 222h46l14 36h-70z" fill="#cfe9cc" stroke="#23262b" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M168 296h140l20-14h60" stroke="#45b649" stroke-width="7" fill="none"/>
-        <path d="M168 306h150" stroke="#1e5e2f" stroke-width="5"/>
-        <circle cx="386" cy="276" r="14" fill="#45b649"/>
-        <path d="M380 274a7 7 0 0 1 11-5l2-2v7h-7l2-2a4 4 0 0 0-6 3z" fill="#fff"/>
-        <g class="wheel"><circle cx="220" cy="316" r="24" fill="#23262b"/><circle cx="220" cy="316" r="10" fill="#c9ced3"/><path d="M220 302v28M206 316h28" stroke="#23262b" stroke-width="3"/></g>
-        <g class="wheel"><circle cx="440" cy="316" r="24" fill="#23262b"/><circle cx="440" cy="316" r="10" fill="#c9ced3"/><path d="M440 302v28M426 316h28" stroke="#23262b" stroke-width="3"/></g>
+
+      <g class="far">
+        <path d="M0 300C60 270 120 268 180 286S300 262 360 280 480 266 540 284 600 290 600 290V320H0zM600 300C660 270 720 268 780 286S900 262 960 280 1080 266 1140 284 1200 290 1200 290V320H600z" fill="#d7ead3"/>
+      </g>
+      <g class="near">
+        <g fill="#a9d39f"><circle cx="60" cy="284" r="16"/><circle cx="78" cy="290" r="12"/><circle cx="250" cy="286" r="14"/><circle cx="470" cy="282" r="18"/><circle cx="492" cy="290" r="11"/><circle cx="660" cy="284" r="16"/><circle cx="678" cy="290" r="12"/><circle cx="850" cy="286" r="14"/><circle cx="1070" cy="282" r="18"/><circle cx="1092" cy="290" r="11"/></g>
+        <path d="M60 298v14M250 298v14M470 298v14M660 298v14M850 298v14M1070 298v14" stroke="#7fb873" stroke-width="3"/>
+      </g>
+
+      <rect x="0" y="312" width="600" height="6" fill="#c9d0d4"/>
+      <rect x="0" y="318" width="600" height="60" fill="#2b2f34"/>
+      <path class="dash" d="M0 352H600" stroke="#f2f4f2" stroke-width="4" stroke-dasharray="34 26"/>
+
+      <g class="lines" stroke="#45b649" stroke-linecap="round">
+        <path d="M30 220H90" stroke-width="4"/><path d="M10 250H80" stroke-width="3"/><path d="M40 280H96" stroke-width="4"/>
+      </g>
+
+      <g class="drive">
+        <ellipse cx="310" cy="354" rx="215" ry="7" fill="#000" opacity=".28"/>
+        <path class="beam" d="M502 266L600 238V300z" fill="url(#gBeam)"/>
+        <g class="puffs" fill="#c9d0d4"><circle cx="376" cy="108" r="7"/><circle cx="376" cy="108" r="6"/><circle cx="376" cy="108" r="8"/></g>
+        <g class="body">
+          <rect x="370" y="112" width="9" height="78" rx="3" fill="url(#gSteel)"/>
+          <rect x="126" y="300" width="370" height="12" rx="3" fill="#2b2f34"/>
+          <path d="M150 160L116 198L110 300H150z" fill="url(#gHopper)" stroke="#7d868c" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M120 214H148M116 240H148M114 266H148" stroke="#7d868c" stroke-width="2"/>
+          <path d="M150 300V152Q150 138 164 138H356Q372 138 372 154V300z" fill="url(#gBody)" stroke="#9aa3a8" stroke-width="2"/>
+          <path d="M212 142V296M274 142V296M336 142V296" stroke="#d3dbd5" stroke-width="2"/>
+          <path d="M150 262H372" stroke="#45b649" stroke-width="10"/>
+          <path d="M150 276H372" stroke="#1e5e2f" stroke-width="5"/>
+          <path d="M150 262H200L186 281H150z" fill="#1e5e2f"/>
+          <g transform="translate(262 202)">
+            <circle r="34" fill="#fff" stroke="#e3ebe4" stroke-width="2"/>
+            <path d="M-4-26A26 26 0 0 1 24-8" stroke="#45b649" stroke-width="8" fill="none"/><path d="M30-12L18 2L14-14z" fill="#45b649"/>
+            <path d="M20 16A26 26 0 0 1-12 23" stroke="#1e5e2f" stroke-width="8" fill="none"/><path d="M-18 30L-20 12L-4 18z" fill="#1e5e2f"/>
+            <path d="M-24 6A26 26 0 0 1-14-22" stroke="#8fd14f" stroke-width="8" fill="none"/><path d="M-22-30L-4-26L-14-12z" fill="#8fd14f"/>
+          </g>
+          <path d="M380 300V190Q380 176 394 176H446Q462 176 471 190L495 234Q502 246 502 260V300z" fill="url(#gCab)" stroke="#9aa3a8" stroke-width="2"/>
+          <path d="M394 190H444Q452 190 457 198L479 236H394z" fill="url(#gGlass)"/>
+          <path d="M410 190L398 236M432 190L414 236" stroke="#fff" stroke-opacity=".18" stroke-width="7"/>
+          <path d="M386 248H502" stroke="#e1e7e2" stroke-width="2"/>
+          <path d="M442 242V298" stroke="#c2cbc4" stroke-width="2"/>
+          <rect x="424" y="252" width="12" height="4" rx="2" fill="#7d868c"/>
+          <path d="M380 270Q430 258 502 272V284Q440 272 380 286z" fill="#45b649"/>
+          <path d="M380 286Q440 274 502 284V292Q440 284 380 296z" fill="#1e5e2f"/>
+          <path d="M474 194h8v22h-8z" fill="#2b2f34"/><path d="M466 198h10" stroke="#2b2f34" stroke-width="3"/>
+          <rect x="492" y="256" width="12" height="9" rx="2" fill="#fff6c8" class="lamp"/>
+          <path d="M496 270h8M496 276h8" stroke="#7d868c" stroke-width="2"/>
+          <rect x="376" y="296" width="132" height="10" rx="4" fill="#2b2f34"/>
+          <rect x="112" y="282" width="8" height="10" rx="2" fill="#e0452f"/>
+          <rect x="296" y="306" width="52" height="20" rx="8" fill="url(#gSteel)"/>
+          <path d="M152 314a34 34 0 0 1 68 0zM212 314a34 34 0 0 1 68 0zM421 314a34 34 0 0 1 68 0z" fill="#2b2f34"/>
+        </g>
+        <use href="#wheel" class="wheel" x="0" y="0" transform="translate(186 326)"/>
+        <use href="#wheel" class="wheel" transform="translate(246 326)"/>
+        <use href="#wheel" class="wheel" transform="translate(455 326)"/>
       </g>
     </svg>
   </div>
